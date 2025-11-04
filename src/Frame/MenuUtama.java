@@ -39,6 +39,8 @@ public class MenuUtama extends javax.swing.JFrame {
         btnKeuangan = new javax.swing.JButton();
         btnZakat = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
+        btnRekap = new javax.swing.JButton();
+        btnLaporan = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -81,6 +83,20 @@ public class MenuUtama extends javax.swing.JFrame {
 
         jLabel2.setText("Pilih Menu yang Ingin di Akses");
 
+        btnRekap.setText("6. REKAP KEUANGAN");
+        btnRekap.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRekapActionPerformed(evt);
+            }
+        });
+
+        btnLaporan.setText("7. LAPORAN DISTRIBUSI ZAKAT");
+        btnLaporan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLaporanActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -88,19 +104,21 @@ public class MenuUtama extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
+                        .addGap(67, 67, 67)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1)))
+                    .addGroup(layout.createSequentialGroup()
                         .addGap(58, 58, 58)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(btnDonatur, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnJamaah, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnJadwal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnKeuangan, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
-                            .addComponent(btnZakat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(67, 67, 67)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel1))))
-                .addContainerGap(61, Short.MAX_VALUE))
+                            .addComponent(btnKeuangan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnZakat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnRekap, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnLaporan, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap(41, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -119,7 +137,11 @@ public class MenuUtama extends javax.swing.JFrame {
                 .addComponent(btnKeuangan)
                 .addGap(30, 30, 30)
                 .addComponent(btnZakat)
-                .addContainerGap(58, Short.MAX_VALUE))
+                .addGap(30, 30, 30)
+                .addComponent(btnRekap)
+                .addGap(30, 30, 30)
+                .addComponent(btnLaporan)
+                .addContainerGap(39, Short.MAX_VALUE))
         );
 
         pack();
@@ -145,6 +167,14 @@ public class MenuUtama extends javax.swing.JFrame {
     private void btnKeuanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeuanganActionPerformed
         openFrame(new frameKeuangan());
     }//GEN-LAST:event_btnKeuanganActionPerformed
+
+    private void btnRekapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRekapActionPerformed
+        openFrame(new frameRekapKeuangan());
+    }//GEN-LAST:event_btnRekapActionPerformed
+
+    private void btnLaporanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLaporanActionPerformed
+        openFrame(new frameLaporanDistribusiZakat());
+    }//GEN-LAST:event_btnLaporanActionPerformed
 
     /**
      * @param args the command line arguments
@@ -186,6 +216,8 @@ public class MenuUtama extends javax.swing.JFrame {
     private javax.swing.JButton btnJadwal;
     private javax.swing.JButton btnJamaah;
     private javax.swing.JButton btnKeuangan;
+    private javax.swing.JButton btnLaporan;
+    private javax.swing.JButton btnRekap;
     private javax.swing.JButton btnZakat;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

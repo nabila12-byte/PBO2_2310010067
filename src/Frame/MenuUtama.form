@@ -26,24 +26,26 @@
           <Group type="102" attributes="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="58" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="btnDonatur" max="32767" attributes="0"/>
-                          <Component id="btnJamaah" max="32767" attributes="0"/>
-                          <Component id="btnJadwal" alignment="0" max="32767" attributes="0"/>
-                          <Component id="btnKeuangan" pref="169" max="32767" attributes="0"/>
-                          <Component id="btnZakat" max="32767" attributes="0"/>
-                      </Group>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="67" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="jLabel2" min="-2" pref="169" max="-2" attributes="0"/>
                           <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="58" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                          <Component id="btnDonatur" max="32767" attributes="0"/>
+                          <Component id="btnJamaah" max="32767" attributes="0"/>
+                          <Component id="btnJadwal" alignment="0" max="32767" attributes="0"/>
+                          <Component id="btnKeuangan" max="32767" attributes="0"/>
+                          <Component id="btnZakat" max="32767" attributes="0"/>
+                          <Component id="btnRekap" max="32767" attributes="0"/>
+                          <Component id="btnLaporan" max="32767" attributes="0"/>
+                      </Group>
+                  </Group>
               </Group>
-              <EmptySpace pref="61" max="32767" attributes="0"/>
+              <EmptySpace pref="41" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -64,7 +66,11 @@
               <Component id="btnKeuangan" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
               <Component id="btnZakat" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="58" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+              <Component id="btnRekap" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+              <Component id="btnLaporan" min="-2" max="-2" attributes="0"/>
+              <EmptySpace pref="39" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -119,6 +125,22 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Pilih Menu yang Ingin di Akses"/>
       </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnRekap">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="6. REKAP KEUANGAN"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRekapActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnLaporan">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="7. LAPORAN DISTRIBUSI ZAKAT"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnLaporanActionPerformed"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>

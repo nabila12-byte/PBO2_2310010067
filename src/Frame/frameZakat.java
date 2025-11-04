@@ -6,6 +6,8 @@ package Frame;
 import configDB.crud;
 import javax.swing.JOptionPane;
 import java.awt.event.ActionEvent;
+import java.sql.ResultSet;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author LENOVO
@@ -19,7 +21,44 @@ public class frameZakat extends javax.swing.JFrame {
         initComponents();
         this.setLocationRelativeTo(null);
         objekKu = new crud();
+        tampilDataZakat("");
     }
+    private void tampilDataZakat(String keyword) { 
+    DefaultTableModel model = new DefaultTableModel();
+    
+    // Definisikan kolom tabel
+    model.addColumn("ID Zakat");
+    model.addColumn("Nama Muzakki");
+    model.addColumn("Jenis Zakat");
+    model.addColumn("Jumlah");
+    model.addColumn("Tanggal");
+
+    try {
+        ResultSet res;
+        
+        // Logika Pencarian
+        if (keyword == null || keyword.isEmpty()) {
+            res = objekKu.tampilDataZakat(); 
+        } else {
+            res = objekKu.cariDataZakat(keyword);
+        }
+        
+        while (res.next()) {
+            model.addRow(new Object[]{
+                // Pastikan nama kolom SQL benar
+                res.getString("id_zakat"),
+                res.getString("nama_muzakki"),
+                res.getString("jenis_zakat"),
+                res.getDouble("jumlah"), 
+                res.getString("tanggal")
+            });
+        }
+        
+        tblDataZakat.setModel(model); // Sesuaikan nama JTable
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, "Gagal memuat data Zakat: " + e.getMessage());
+    }
+}
     private void clearFields() {
         txtIDZakat.setText("");
         txtNamaMuzakki.setText("");
@@ -51,12 +90,16 @@ public class frameZakat extends javax.swing.JFrame {
         txtJumlah = new javax.swing.JTextField();
         txtTanggal = new javax.swing.JTextField();
         cmbJenisZakat = new javax.swing.JComboBox<>();
+        jLabel7 = new javax.swing.JLabel();
+        txtCariNama = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblDataZakat = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setText("ID Zakat");
 
-        jLabel2.setText("TABEL ZAKAT");
+        jLabel2.setText("FORM DATA ZAKAT");
 
         jLabel3.setText("Nama Muzakki");
 
@@ -89,40 +132,67 @@ public class frameZakat extends javax.swing.JFrame {
 
         cmbJenisZakat.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Penghasilan", "Fitrah", "Maal" }));
 
+        jLabel7.setText("Cari Nama : ");
+
+        txtCariNama.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtCariNamaActionPerformed(evt);
+            }
+        });
+
+        tblDataZakat.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(tblDataZakat);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel2)
+                .addGap(290, 290, 290))
             .addGroup(layout.createSequentialGroup()
+                .addGap(19, 19, 19)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(176, 176, 176)
-                        .addComponent(jLabel2))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 649, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(19, 19, 19)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(btnTambah)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(23, 23, 23)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(39, 39, 39)
-                                .addComponent(btnUbah)
-                                .addGap(50, 50, 50)
-                                .addComponent(btnHapus))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addGap(23, 23, 23)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(txtIDZakat)
                                     .addComponent(txtNamaMuzakki)
                                     .addComponent(txtJumlah)
                                     .addComponent(txtTanggal)
-                                    .addComponent(cmbJenisZakat, 0, 210, Short.MAX_VALUE))))))
-                .addContainerGap(67, Short.MAX_VALUE))
+                                    .addComponent(cmbJenisZakat, 0, 210, Short.MAX_VALUE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 247, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(btnTambah, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(btnUbah, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(btnHapus, javax.swing.GroupLayout.Alignment.TRAILING))
+                                .addGap(17, 17, 17))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(txtCariNama, javax.swing.GroupLayout.PREFERRED_SIZE, 291, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -136,25 +206,30 @@ public class frameZakat extends javax.swing.JFrame {
                 .addGap(29, 29, 29)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel3)
-                    .addComponent(txtNamaMuzakki, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(28, 28, 28)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(txtNamaMuzakki, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnTambah)))
+                .addGap(27, 27, 27)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
-                    .addComponent(cmbJenisZakat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(36, 36, 36)
+                    .addComponent(cmbJenisZakat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnUbah))
+                .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
-                    .addComponent(txtJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(37, 37, 37)
+                    .addComponent(txtJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnHapus))
+                .addGap(36, 36, 36)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
                     .addComponent(txtTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(38, 38, 38)
+                .addGap(33, 33, 33)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnTambah)
-                    .addComponent(btnUbah)
-                    .addComponent(btnHapus))
-                .addContainerGap(67, Short.MAX_VALUE))
+                    .addComponent(jLabel7)
+                    .addComponent(txtCariNama, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(79, Short.MAX_VALUE))
         );
 
         pack();
@@ -174,6 +249,7 @@ public class frameZakat extends javax.swing.JFrame {
             double jumlah = Double.parseDouble(txtJumlah.getText());
             if (objekKu.simpanZakat(nama_muzakki, jenis_zakat, jumlah, tanggal)) {
                 clearFields();
+                tampilDataZakat("");
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null, "Jumlah harus berupa angka.", "Error", JOptionPane.ERROR_MESSAGE);
@@ -195,6 +271,7 @@ public class frameZakat extends javax.swing.JFrame {
 
             if (objekKu.ubahZakat(id_zakat, nama_muzakki, jenis_zakat, jumlah, tanggal)) {
                 clearFields();
+                tampilDataZakat("");
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null, "ID Zakat atau Jumlah harus berupa angka.", "Error", JOptionPane.ERROR_MESSAGE);
@@ -215,6 +292,7 @@ public class frameZakat extends javax.swing.JFrame {
             if (dialogResult == JOptionPane.YES_OPTION) {
                 if (objekKu.hapusZakat(id_zakat)) {
                     clearFields();
+                    tampilDataZakat("");
                 }
             }
         } catch (NumberFormatException e) {
@@ -222,6 +300,11 @@ public class frameZakat extends javax.swing.JFrame {
         }
     
     }//GEN-LAST:event_btnHapusActionPerformed
+
+    private void txtCariNamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariNamaActionPerformed
+        String keyword = txtCariNama.getText();
+    tampilDataZakat(keyword);
+    }//GEN-LAST:event_txtCariNamaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -269,6 +352,10 @@ public class frameZakat extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable tblDataZakat;
+    private javax.swing.JTextField txtCariNama;
     private javax.swing.JTextField txtIDZakat;
     private javax.swing.JTextField txtJumlah;
     private javax.swing.JTextField txtNamaMuzakki;
