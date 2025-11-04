@@ -1,0 +1,12 @@
+# NetBeans Files
+/build/
+/dist/
+nbproject/private/
+*.log
+
+# Database Sensitif & File Besar
+# Jika menggunakan SQLite/file database utuh, cantumkan namanya (misal: data.db)
+# Jika menggunakan file konfigurasi berisi password, cantumkan namanya (misal: koneksi.properties)
+# Hapus baris di bawah jika tidak relevan:
+db_credentials.properties
+*.db
